@@ -1,5 +1,9 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/graywood", "destination": "/book-a-scan", "permanent": false },
+    { "source": "/graywood.html", "destination": "/book-a-scan", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",

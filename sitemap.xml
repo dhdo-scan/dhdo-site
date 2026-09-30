@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 11 pages were live but absent from this sitemap. thank-you.html, intake.html, graywood.html
-     and qr.html are deliberately excluded: the first two are disallowed in robots.txt and the
-     others are campaign landing pages, not organic search targets. -->
+<!-- 11 pages were live but absent from this sitemap. thank-you.html, intake.html
+     and qr.html are deliberately excluded: the first two are disallowed in robots.txt and qr.html
+     is a campaign landing page, not an organic search target. (graywood.html was removed 2026-09-29;
+     /graywood now redirects to /book-a-scan in vercel.json.) -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.dhdoscan.com/</loc>

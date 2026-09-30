@@ -424,7 +424,7 @@
     const type    = form.querySelector('[name="property_type"]').value;
 
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    const phoneOk = /^[\d\s\(\)\-\+]{7,15}$/.test(phone);
+    const phoneOk = phone.replace(/\D/g, '').length >= 10; // same rule as book-a-scan (the old regex rejected "+1 (337) 415-1951")
 
     if (!email || !emailOk)  { alert('Please enter a valid email address.'); form.querySelector('[name="client_email"]').focus(); return; }
     if (!phone || !phoneOk)  { alert('Please enter a valid phone number.'); form.querySelector('[name="client_phone"]').focus(); return; }
@@ -440,8 +440,9 @@
 
     try {
       // REPLACE 'https://script.google.com/macros/s/AKfycbzfvr5UdFFTPOn-Qc4TgcpA0hGlu56O_6h1id3qPY9_EBo6jm4Qe0g9l94APeCd7S-ZsQ/exec' with a separate Formspree endpoint for intake forms
-      // ── Write to DHDO portal CRM ──
-      try {
+      // ── Write to DHDO portal CRM ── (a network failure falls through to the outer catch, which
+      // keeps the form and its answers on screen; it no longer reports success)
+      {
         const _sb = 'https://rpzvtfvgeqqivuykzaft.supabase.co';
         const _k1 = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6';
         const _k2 = 'InJwenZ0ZnZnZXFxaXZ1eWt6YWZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA4NzU5';
@@ -471,19 +472,41 @@
           source: 'intake'
         };
 
-        // Single RPC — SECURITY DEFINER bypasses RLS, handles upsert internally
-                await fetch(_sb + '/rest/v1/rpc/submit_intake', {
-                            method: 'POST',
-                            headers: { 'apikey': _key, 'Authorization': 'Bearer ' + _key, 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ data: { ..._intake, email: email, phone: phone, token: (new URLSearchParams(location.search).get('t') || '') } })
-                });
-        // Notify team + send client confirmation (webhook only fires on INSERT, not PATCH)
+        // Single RPC — SECURITY DEFINER bypasses RLS, handles upsert internally.
+        //
+        // READ THE ANSWER. This used to be fire-and-forget inside a try that swallowed everything,
+        // and then "Intake Complete" was shown no matter what came back — so a visitor with no token
+        // (e.g. from the thank-you page button, removed 2026-09-29) or an already-locked intake was
+        // told their answers were received when submit_intake had saved nothing. It also fired
+        // send-notification anyway, which re-sent the team a "New Website Lead" email for the old
+        // lead row. submit_intake returns {success:true} | {success:false, locked:true} |
+        // {success:false, error:'invalid_or_missing_token'}; only success:true is a save.
+        const _res = await fetch(_sb + '/rest/v1/rpc/submit_intake', {
+          method: 'POST',
+          headers: { 'apikey': _key, 'Authorization': 'Bearer ' + _key, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ data: { ..._intake, email: email, phone: phone, token: (new URLSearchParams(location.search).get('t') || '') } })
+        });
+        // A server error is not a bad link: let it reach the outer catch's "call us" message.
+        if (!_res.ok) throw new Error('submit_intake HTTP ' + _res.status);
+        const _out = await _res.json().catch(() => ({}));
+        if (!_out || _out.success !== true) {
+          btn.textContent = 'Submit Intake Form';
+          btn.disabled = false;
+          if (_out && _out.locked) {
+            alert('We already have your intake form, so these changes were not saved. If anything needs updating, call us at (337) 415-1951 and we\'ll update it for you.');
+          } else {
+            alert('We couldn\'t save this form: it needs the personal link from your DHDO email or text. Please open that link, or call us at (337) 415-1951 and we\'ll take your details by phone.');
+          }
+          return;
+        }
+        // Saved. Notify team + send client confirmation (webhook only fires on INSERT, not PATCH).
+        // The row's source is now 'intake', so send-notification sends "Intake Received".
         fetch(_sb + '/functions/v1/send-notification', {
           method: 'POST',
           headers: { 'apikey': _key, 'Authorization': 'Bearer ' + _key, 'Content-Type': 'application/json' },
           body: JSON.stringify({ record: { ..._intake, name: email, email: email, phone: phone, source: 'intake' } })
         }).catch(() => {})
-      } catch (_e2) { /* non-blocking */ }
+      }
 
       form.style.display = 'none';
       document.getElementById('intakeSuccess').classList.add('show');

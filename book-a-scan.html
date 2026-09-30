@@ -470,7 +470,7 @@
     .span2 { grid-column: 1 / -1; }
     label {
       font-size: 0.66rem; font-weight: 500; letter-spacing: 0.1em;
-      text-transform: uppercase; color: rgba(255,255,255,0.45);
+      text-transform: uppercase; color: rgba(255,255,255,0.7); /* was .45 = 4.22:1 on purple, under AA */
     }
     label .opt { text-transform: none; letter-spacing: 0; font-weight: 300; color: rgba(255,255,255,0.22); font-size: 0.62rem; }
     input, select, textarea {
@@ -510,7 +510,7 @@
     .consent-row label a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
 
     .submit-row { margin-top: 2.75rem; display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
-    .submit-note { font-size: 0.78rem; font-weight: 300; color: rgba(255,255,255,0.28); line-height: 1.7; }
+    .submit-note { font-size: 0.78rem; font-weight: 300; color: rgba(255,255,255,0.65); line-height: 1.7; } /* was .28 = 2.47:1 */
     .submit-note a { color: var(--gold); text-decoration: none; }
     button[type="submit"] {
       font-family: 'Outfit', sans-serif; font-size: 0.7rem; font-weight: 600;
@@ -1050,7 +1050,7 @@
       </div>
       <div class="form-section" style="margin-top:2.5rem">Scan Scheduling</div>
       <div class="fg2">
-        <div class="fg"><label for="f-date1">Preferred Scan Date <span style="font-size:0.7rem;font-weight:300;opacity:0.55">(optional)</span></label><input type="date" id="f-date1" name="preferred_date" /><span style="display:block;margin-top:0.4rem;font-size:0.75rem;font-weight:300;opacity:0.55">No date in mind? Leave it blank — we'll lock it in together on our call.</span></div>
+        <div class="fg"><label for="f-date1">Preferred Scan Date <span style="font-size:0.7rem;font-weight:300;color:rgba(255,255,255,0.6)">(optional)</span></label><input type="date" id="f-date1" name="preferred_date" /><span style="display:block;margin-top:0.4rem;font-size:0.75rem;font-weight:300;color:rgba(255,255,255,0.6)">No date in mind? Leave it blank — we'll lock it in together on our call.</span></div>
       </div>
       <div class="cf-turnstile" data-sitekey="0x4AAAAAADxkgwVc19C2VhbF" style="margin:0 0 1rem"></div>
       <!-- Privacy consent (new, 2026-07-31, per Lauren). Required, blocks submission, links the policy.
@@ -1085,8 +1085,8 @@
          Colour is now handled by the .bg-cream .form-lead rule in the stylesheet. -->
     <p class="form-lead">Call, email, or send the form above — whichever is easiest. We answer every inquiry within 12 hours.</p>
     <div class="about-cards fade" style="transition-delay:0.1s">
-      <div class="acard"><div class="acard-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><h4>Phone</h4><p><a href="tel:3374151951" style="color:var(--gold);text-decoration:none;">(337) 415-1951</a></p></div></div>
-      <div class="acard"><div class="acard-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22 6 12 13 2 6"/></svg></div><div><h4>Email</h4><p><a href="#" class="team-email" data-em="moc.nacsodhd@olleh" onclick="return openEmail(this)" style="color:var(--gold);text-decoration:none;">hello@dhdoscan.com</a></p></div></div>
+      <div class="acard"><div class="acard-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><h4>Phone</h4><p><a href="tel:3374151951" style="color:var(--purple);font-weight:500;text-decoration:none;">(337) 415-1951</a></p></div></div>
+      <div class="acard"><div class="acard-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22 6 12 13 2 6"/></svg></div><div><h4>Email</h4><p><a href="#" class="team-email" data-em="moc.nacsodhd@olleh" onclick="return openEmail(this)" style="color:var(--purple);font-weight:500;text-decoration:none;">hello@dhdoscan.com</a></p></div></div>
       <div class="acard"><div class="acard-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><h4>Service Area</h4><p>Lake Charles, Lafayette &amp; South Louisiana</p></div></div>
       <!-- Business hours (new, 2026-07-31, per Lauren) - also mirrored as OpeningHoursSpecification in
            the ld+json below. If the hours change, change BOTH or the rich result contradicts the page. -->
@@ -1210,15 +1210,22 @@
     const date1 = document.getElementById('f-date1').value;
 
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    const phoneOk = /^[\d\s\(\)\-\+]{7,15}$/.test(phone);
+    // Count digits rather than match a pattern: the old /^[\d\s\(\)\-\+]{7,15}$/ rejected
+    // "+1 (337) 415-1951" (17 chars) and "337.415.1951" (dots), both ordinary ways to type a number.
+    // 10+ digits covers US numbers with or without +1. submit-lead does not validate the format.
+    const phoneOk = phone.replace(/\D/g, '').length >= 10;
     const minDate = new Date(); minDate.setDate(minDate.getDate() + 7);
     const minDateStr = minDate.toISOString().split('T')[0];
-    const dateOk  = date1 && date1 >= minDateStr;
+    // The date is OPTIONAL — the field says "(optional)" and "Leave it blank". The old check was
+    // `date1 && ...`, so a blank date failed and blocked every visitor who followed those words
+    // (live from the 2026-08-06 launch until 2026-09-29). Blank passes; a date must still be 7+ days out.
+    // submit-lead maps a missing date to null and scan_requests.preferred_date is nullable.
+    const dateOk  = !date1 || date1 >= minDateStr;
 
     if (!name)     { alert('Please enter your full name.'); document.getElementById('f-name').focus(); return; }
     if (!emailOk)  { alert('Please enter a valid email address.'); document.getElementById('f-email').focus(); return; }
     if (!phoneOk)  { alert('Please enter a valid phone number.'); document.getElementById('f-phone').focus(); return; }
-    if (!dateOk)   { alert('Please select a preferred scan date at least one week from today.'); document.getElementById('f-date1').focus(); return; }
+    if (!dateOk)   { alert('Please pick a date at least one week out, or leave it blank and we\'ll set it together on our call. Need it sooner? Call (337) 415-1951.'); document.getElementById('f-date1').focus(); return; }
 
     // Privacy consent is REQUIRED. The form carries novalidate, so the browser will NOT enforce the
     // `required` attribute for us -- this check is the only thing between an unchecked box and a

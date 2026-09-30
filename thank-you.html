@@ -104,7 +104,7 @@
         <div class="step-num">2</div>
         <div>
           <strong>Complete Your Intake Form</strong>
-          <p>Property details, asset info, and scan day preferences — takes about 10 minutes.</p>
+          <p>Property details, asset info, and scan day preferences — takes about 10 minutes. We'll text and email you your personal link after your confirmation call.</p>
         </div>
       </div>
       <div class="step">
@@ -116,12 +116,15 @@
       </div>
     </div>
     <div class="divider"></div>
-    <a href="/intake" class="intake-btn">Complete Your Intake Form Now →</a>
-    <p class="note">Optional — we'll also send this link via text and email after your confirmation call.<br />Questions? Call <a href="tel:3374151951">(337) 415-1951</a></p>
+    <!-- The "Complete Your Intake Form Now" button that was here opened /intake WITHOUT the visitor's
+         personal token (the redirect from book-a-scan carries no query string), so the form could never
+         save — yet it said "Intake Complete". Removed 2026-09-29. The only working way into intake is the
+         tokened link staff send (send-intake / the confirmation email). -->
+    <p class="note">Questions? Call <a href="tel:3374151951">(337) 415-1951</a></p>
   </div>
 </main>
 <footer>
   <p>DHDO — Digital Home Documentation &amp; Organization &nbsp;·&nbsp; A Division of <a href="https://bradberryconstruction.com">Bradberry Construction &amp; Design</a> &nbsp;·&nbsp; <a href="/">Back to main site</a></p>
 </footer>
-<script>document.querySelectorAll('a[href="/intake"],a[href$="/intake.html"]').forEach(function(a){if(location.search)a.href='intake.html'+location.search;});</script></body>
+</body>
 </html>
