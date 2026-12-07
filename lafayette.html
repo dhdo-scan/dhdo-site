@@ -951,6 +951,43 @@
     ]
   }
   </script>
+<style id="feel-pass">
+  /* FEEL PASS (2026-12-06). One identical block on every page, after the page's own styles so it
+     wins without editing them. It changes how the page answers a touch, not how it looks:
+     thumb-sized targets, an instant press response, quicker scroll-ins, and no motion for
+     anyone whose device asks for none. Remove the block and the page is exactly as before. */
+
+  /* Respond at once: every button dips the moment it is pressed. */
+  .btn-gold:active, .btn-ghost:active, .btn-dark:active, .nav-cta:active, .nav-cta-mob:active,
+  button[type="submit"]:active, .faq-q:active { transform: scale(0.97) !important; transition-duration: 0.08s !important; }
+
+  /* Scroll-ins were 0.75s and travelled 22px; content should be readable by the time the eye lands. */
+  .fade { transform: translateY(14px); transition-duration: 0.45s; }
+
+  /* Photos wipe in rather than fading with the block around them. */
+  @keyframes feel-reveal { from { clip-path: inset(0 0 100% 0); transform: scale(1.06); } to { clip-path: inset(0 0 0 0); transform: none; } }
+  .fade.in .scan-thumb, .media-sec.fade.in img { animation: feel-reveal 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s backwards; }
+
+  /* Small controls keep their look and answer a touch anywhere in a 44px square. */
+  .hamburger, .nav-avatar { position: relative; }
+  .hamburger::after, .nav-avatar::after {
+    content: ''; position: absolute; left: 50%; top: 50%;
+    width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%);
+  }
+
+  @media (max-width: 900px) {
+    .nav-cta-mob { min-height: 44px !important; }
+    .footer-social a { width: 44px; height: 44px; }
+    .f-col ul li a { display: inline-block; padding: 0.85rem 0; }
+    .why-card .why-link { padding: 0.9rem 0; margin-top: 0.1rem; margin-bottom: -0.9rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    .fade { opacity: 1 !important; transform: none !important; }
+  }
+</style>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
